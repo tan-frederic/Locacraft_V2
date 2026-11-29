@@ -32,7 +32,6 @@ namespace LocaCraft.API
             });
 
             // Add services and repositories dependency injection
-            builder.Services.AddServices();
             builder.Services.AddRepositories();
 
             builder.Services.AddEndpointsApiExplorer();

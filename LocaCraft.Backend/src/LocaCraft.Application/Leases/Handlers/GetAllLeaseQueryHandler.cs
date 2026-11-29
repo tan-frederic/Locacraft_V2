@@ -15,8 +15,7 @@ namespace LocaCraft.Application.Leases.Handlers
         }
 
         public async ValueTask<IEnumerable<LeaseResponseDto>> Handle(GetAllLeaseQuery request, CancellationToken cancellationToken)
-        {
-            
+        {            
             if (request.where == null)
             {
                 var leases = await _repository.GetAllAsync();

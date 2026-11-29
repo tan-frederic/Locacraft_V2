@@ -1,11 +1,8 @@
 ﻿using LocaCraft.API.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace LocaCraft.Application.Dtos.RealEstates
 {
-    public static class RealEstateDtoMapper
+    public static class RealEstateMapper
     {
         public static RealEstateResponseDto ToResponseDto(RealEstate realEstate)
         {
