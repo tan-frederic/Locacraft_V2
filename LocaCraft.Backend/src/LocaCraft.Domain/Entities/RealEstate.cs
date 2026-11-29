@@ -15,6 +15,11 @@ namespace LocaCraft.API.Entities
         [Required]
         public int PostalCode { get; set; }
 
+        [Required]
+        public int UserId { get; set; }
+
+        public User User { get; set; } = null!;
+
         public ICollection<Lease> Leases { get; set; } = new List<Lease>();
     }
 }
