@@ -1,31 +1,29 @@
 ﻿using LocaCraft.Application.Dtos.Leases;
-using LocaCraft.Application.Services;
+using LocaCraft.Application.Leases.Query;
+using LocaCraft.Application.Leases.Request;
+using Mediator;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LocaCraft.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class LeaseController : ControllerBase
+    public class LeaseController(
+        IMediator mediator) : ControllerBase
     {
-        private readonly ILeaseService _leaseService;
-
-        public LeaseController(ILeaseService leaseService)
-        {
-            _leaseService = leaseService;
-        }
+        public readonly IMediator _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
 
         [HttpGet]
         public async Task<IActionResult> GetAll() 
-        { 
-            var leases = await _leaseService.GetAllAsync();
+        {
+            var leases = await _mediator.Send(new GetAllLeaseQuery(null));
             return Ok(leases);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var lease = await _leaseService.GetById(id);
+            var lease = await _mediator.Send(new GetLeaseByIdQuery(id));
             if (lease == null)
                 return NotFound();
             return Ok(lease);
@@ -36,36 +34,40 @@ namespace LocaCraft.API.Controllers
         {
             if (string.IsNullOrEmpty(query))
                 return await GetAll();
-            var leases = await _leaseService.GetAllAsync(l => l.Name.Contains(query));
+            var leases = await _mediator.Send(new GetAllLeaseQuery(l => l.Name.Contains(query)));
             return Ok(leases);
         }
 
         [HttpGet("realestate/{realEstateId}")]
         public async Task<IActionResult> GetByRealEstateId(int realEstateId)
         {
-            var leases = await _leaseService.GetAllAsync(l => l.RealEstateId == realEstateId);
+            var leases = await _mediator.Send(new GetAllLeaseQuery(l => l.RealEstateId == realEstateId));
             return Ok(leases);
         }
 
         [HttpPost]
         public async Task<ActionResult<LeaseResponseDto>> CreateLease(CreateLeaseDto dto)
         {
-            var lease = LeaseMapper.ToEntity(dto);
-            await _leaseService.CreateLease(lease);
-            await _leaseService.SaveAsync();
-            var response = LeaseMapper.ToResponseDto(lease);
-            return (response);
+            var leaseCreated = await _mediator.Send(new CreateLeaseRequest(dto));
+            return Ok(leaseCreated);
         }
 
         [HttpPut("{id}")]
         public async Task<ActionResult<LeaseResponseDto>> UpdateLease(int id, UpdateLeaseDto dto)
         {
-            var lease = await _leaseService.GetById(id);
-            if (lease == null)
+            try
+            {
+                var lease = await _mediator.Send(new UpdateLeaseRequest(id, dto));
+                return Ok(lease);
+            }
+            catch (KeyNotFoundException)
+            {
                 return NotFound();
-            LeaseMapper.ApplyUpdate(dto, lease);
-            await _leaseService.SaveAsync();
-            return Ok(LeaseMapper.ToResponseDto(lease));
+            }
+            catch
+            {
+                return StatusCode(500, "An error occurred while updating the lease.");
+            }
         }
     }
 }

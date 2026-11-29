@@ -41,6 +41,8 @@ namespace LocaCraft.API
 
             builder.Services.AddControllers();
 
+            builder.Services.AddMediator();
+
             builder.Host.UseSerilog();
 
             Log.Logger = new LoggerConfiguration()
