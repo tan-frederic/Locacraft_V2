@@ -8,6 +8,7 @@ namespace LocaCraft.Application
         public static void AddServices(this IServiceCollection services)
         {
             services.AddScoped<IRealEstateService, RealEstateService>();
+            services.AddScoped<ILeaseService, LeaseService>();
         }
     }
 }

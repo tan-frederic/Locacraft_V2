@@ -11,6 +11,7 @@ namespace LocaCraft.Infrastructure
         public static void AddRepositories(this IServiceCollection services)
         {
             services.AddScoped<IRealEstateRepository, RealEstateRepository>();
+            services.AddScoped<ILeaseRepository, LeaseRepository>();
         }
 
     }

@@ -10,5 +10,15 @@ namespace LocaCraft.API.Entities
 
         [Required, MaxLength(50), EmailAddress]
         public string Mail { get; set; } = null!;
+
+        public UserType Type { get; set; } = UserType.USER;
+    }
+
+    public enum UserType
+    {        
+        ADMIN,
+        REAL_ESTATE_MANAGER,
+        REAL_ESTATE_OWNER,
+        USER
     }
 }
