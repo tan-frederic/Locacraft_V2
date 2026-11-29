@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LocaCraft.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
